@@ -232,6 +232,13 @@ if ($koordinat_lokasi && strpos($koordinat_lokasi, ',') !== false) {
 // Kod $location (8/9) hanya untuk percabangan logik; jika keterangan kosong, guna kod sebagai sandaran.
 $lokasiSimpan = trim($loc_desc) !== '' ? mb_substr(trim($loc_desc), 0, 1000) : $location;
 
+// eWorks lama tidak boleh baca petikan melengkung (cth stu_name "NAS ‘AZIEMAH", bait CP1252 0x91/0x92);
+// tukar kepada apostrof ASCII biasa yang sudah terbukti lancar dalam eWorks.
+$petikLurus       = ['‘' => "'", '’' => "'", '‛' => "'", '`' => "'", '´' => "'", '′' => "'"];
+$requestor_name   = strtr($requestor_name, $petikLurus);
+$prob_description = strtr($prob_description, $petikLurus);
+$lokasiSimpan     = strtr($lokasiSimpan, $petikLurus);
+
 // ---- INSERT ----
 $wr_id   = null;
 $success = false;
